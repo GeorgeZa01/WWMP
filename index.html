@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WWMP Redesign - Empowering Voices</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind Colors & Font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'wwmp-primary': '#1E3A8A', // Deep Blue
+                        'wwmp-accent': '#F97316',  // Vibrant Orange
+                        'wwmp-secondary': '#374151', // Dark Gray
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for professional look and feel */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+        }
+        .hero-background {
+            background-image: url('https://placehold.co/1200x600/1E3A8A/ffffff?text=Authentic+Reporting+in+Action');
+            background-size: cover;
+            background-position: center;
+            min-height: 50vh;
+        }
+        /* Custom animation for counters */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animated-counter {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Header/Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Title -->
+                <a href="#" onclick="showPage('home')" class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-wwmp-primary" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"></path><path d="M15 7v2a4 4 0 01-4 4H9.83l-1.5 1.5c.21.08.43.15.67.15H17a2 2 0 002-2V9a2 2 0 00-2-2h-2z"></path></svg>
+                    <span class="text-2xl font-extrabold tracking-tight text-wwmp-primary">WWMP</span>
+                </a>
+
+                <!-- Navigation Links (Desktop) -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" onclick="showPage('home')" id="nav-home" class="nav-link text-gray-700 hover:text-wwmp-primary transition duration-300 font-semibold">Home</a>
+                    <a href="#" onclick="showPage('about')" id="nav-about" class="nav-link text-gray-700 hover:text-wwmp-primary transition duration-300 font-semibold">About Us</a>
+                    <a href="#" onclick="showPage('work')" id="nav-work" class="nav-link text-gray-700 hover:text-wwmp-primary transition duration-300 font-semibold">Our Work</a>
+                    <a href="#" onclick="showPage('media')" id="nav-media" class="nav-link text-gray-700 hover:text-wwmp-primary transition duration-300 font-semibold">Media</a>
+                    <a href="#" onclick="showPage('involved')" id="nav-involved" class="nav-link text-gray-700 hover:text-wwmp-primary transition duration-300 font-semibold">Get Involved</a>
+                </nav>
+                
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#" onclick="showPage('involved')" class="py-2 px-4 rounded-full bg-wwmp-accent text-white font-bold hover:bg-orange-700 transition duration-300 shadow-md">
+                        Donate Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-700 hover:text-wwmp-primary focus:outline-none focus:ring-2 focus:ring-wwmp-primary rounded-md">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl py-4">
+            <a href="#" onclick="showPage('home')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-medium">Home</a>
+            <a href="#" onclick="showPage('about')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-medium">About Us</a>
+            <a href="#" onclick="showPage('work')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-medium">Our Work</a>
+            <a href="#" onclick="showPage('media')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-medium">Media</a>
+            <a href="#" onclick="showPage('involved')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-medium">Get Involved</a>
+            <div class="px-4 pt-2">
+                <a href="#" onclick="showPage('involved')" class="block w-full text-center py-2 px-4 rounded-full bg-wwmp-accent text-white font-bold hover:bg-orange-700 transition duration-300 mt-2">
+                    Donate Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto pt-8 pb-16 px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. HOME SECTION -->
+        <section id="page-home" class="page-content">
+            <!-- Hero Section -->
+            <div class="hero-background rounded-xl flex items-center p-8 md:p-16 mb-12 shadow-xl">
+                <div class="max-w-4xl bg-black bg-opacity-50 p-6 md:p-10 rounded-xl">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4">
+                        EMPOWERING VOICES. AMPLIFYING STORIES. DRIVING CHANGE.
+                    </h1>
+                    <p class="text-lg text-gray-200 mb-8">
+                        The Workers' World Media Project (WWMP) equips community reporters and workers with the tools to tell their own narratives, fostering accountability and social justice.
+                    </p>
+                    <a href="#" onclick="showPage('work')" class="inline-block py-3 px-8 rounded-full bg-wwmp-accent text-white font-bold text-lg hover:bg-orange-700 transition duration-300 shadow-lg">
+                        See Our Impact
+                    </a>
+                </div>
+            </div>
+
+            <!-- Latest Work Section -->
+            <h2 class="text-3xl font-bold text-wwmp-secondary mb-8 border-b-2 border-wwmp-accent pb-2">Our Latest Work</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Content Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <img class="w-full h-48 object-cover" src="https://placehold.co/600x300/F97316/ffffff?text=Labor+Rights" alt="Image of a worker advocating for rights" onerror="this.onerror=null;this.src='https://placehold.co/600x300/F97316/ffffff?text=Labor+Rights';" />
+                    <div class="p-6">
+                        <span class="text-sm text-wwmp-accent font-semibold">PUBLICATION - OCT 2025</span>
+                        <h3 class="text-xl font-bold text-wwmp-secondary mt-2 mb-4">Groundbreaking Report on Labor Rights</h3>
+                        <p class="text-gray-600 text-sm">A deep dive investigation into new labor policies and their effect on informal sector workers.</p>
+                        <a href="#" class="mt-4 inline-block text-wwmp-primary hover:text-wwmp-accent font-semibold text-sm">Read More &rarr;</a>
+                    </div>
+                </div>
+                <!-- Content Card 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <img class="w-full h-48 object-cover" src="https://placehold.co/600x300/1E3A8A/ffffff?text=Training+Workshop" alt="Image of a media training workshop" onerror="this.onerror=null;this.src='https://placehold.co/600x300/1E3A8A/ffffff?text=Training+Workshop';" />
+                    <div class="p-6">
+                        <span class="text-sm text-wwmp-accent font-semibold">NEWS - SEP 2025</span>
+                        <h3 class="text-xl font-bold text-wwmp-secondary mt-2 mb-4">New Media Training Program Launched</h3>
+                        <p class="text-gray-600 text-sm">Equipping 20 new community members with essential tools for video and audio reporting.</p>
+                        <a href="#" class="mt-4 inline-block text-wwmp-primary hover:text-wwmp-accent font-semibold text-sm">Read More &rarr;</a>
+                    </div>
+                </div>
+                <!-- Content Card 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <img class="w-full h-48 object-cover" src="https://placehold.co/600x300/374151/ffffff?text=Climate+Resilience" alt="Image of a person recording a climate story" onerror="this.onerror=null;this.src='https://placehold.co/600x300/374151/ffffff?text=Climate+Resilience';" />
+                    <div class="p-6">
+                        <span class="text-sm text-wwmp-accent font-semibold">VIDEO - AUG 2025</span>
+                        <h3 class="text-xl font-bold text-wwmp-secondary mt-2 mb-4">Documenting Climate Resilience</h3>
+                        <p class="text-gray-600 text-sm">A short documentary series profiling communities adapting to extreme weather patterns.</p>
+                        <a href="#" class="mt-4 inline-block text-wwmp-primary hover:text-wwmp-accent font-semibold text-sm">Watch Video &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impact Statistics Section -->
+            <div class="bg-wwmp-primary rounded-xl p-10 md:p-16 mb-12 shadow-xl">
+                <h2 class="text-3xl font-bold text-white text-center mb-8">Our Impact, Quantified</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="animated-counter">
+                        <div id="counter-years" class="text-5xl font-extrabold text-wwmp-accent">0+</div>
+                        <p class="text-lg font-semibold text-white mt-2">YEARS SERVING</p>
+                    </div>
+                    <div class="animated-counter">
+                        <div id="counter-trained" class="text-5xl font-extrabold text-wwmp-accent">0+</div>
+                        <p class="text-lg font-semibold text-white mt-2">PEOPLE TRAINED</p>
+                    </div>
+                    <div class="animated-counter">
+                        <div id="counter-stories" class="text-5xl font-extrabold text-wwmp-accent">0+</div>
+                        <p class="text-lg font-semibold text-white mt-2">STORIES PUBLISHED</p>
+                    </div>
+                    <div class="animated-counter">
+                        <div id="counter-reports" class="text-5xl font-extrabold text-wwmp-accent">0+</div>
+                        <p class="text-lg font-semibold text-white mt-2">REPORTS RELEASED</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Get Involved Footer CTA -->
+            <div class="flex flex-col md:flex-row bg-white rounded-xl shadow-lg p-8 items-center justify-between">
+                <div class="max-w-lg mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold text-wwmp-primary">Your Support Drives Our Mission</h3>
+                    <p class="text-gray-600 mt-2">Help us continue to empower marginalized communities through media training and reporting.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" onclick="showPage('involved')" class="py-3 px-8 rounded-full bg-wwmp-accent text-white font-bold hover:bg-orange-700 transition duration-300 shadow-md">
+                        Donate Securely
+                    </a>
+                    <a href="#" onclick="showPage('involved')" class="py-3 px-8 rounded-full border-2 border-wwmp-primary text-wwmp-primary font-bold hover:bg-wwmp-primary hover:text-white transition duration-300">
+                        Volunteer
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 2. ABOUT US SECTION (Initially Hidden) -->
+        <section id="page-about" class="page-content hidden">
+            <h2 class="text-4xl font-extrabold text-wwmp-primary mb-8 border-b-4 border-wwmp-accent pb-3">About The Workers' World Media Project</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 mb-12 items-center">
+                <div>
+                    <h3 class="text-3xl font-bold text-wwmp-secondary mb-4">Mission, Vision, and Values</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        **Mission:** To build media capacity among workers and grassroots organizations, enabling them to produce and disseminate information vital to their struggles for social and economic justice.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        **Vision:** A world where marginalized voices are centered in the media landscape, driving transparent governance and equitable development.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 mt-4 space-y-1 pl-4">
+                        <li>Accountability and Transparency</li>
+                        <li>Community Empowerment</li>
+                        <li>Editorial Independence</li>
+                    </ul>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-2xl">
+                    <img src="https://placehold.co/600x400/1E3A8A/ffffff?text=Our+Mission" alt="Team discussing a project" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1E3A8A/ffffff?text=Our+Mission';" />
+                </div>
+            </div>
+
+            <!-- History Timeline -->
+            <h3 class="text-3xl font-bold text-wwmp-secondary mb-8 mt-12 border-b border-gray-300 pb-2">Our History: A Timeline of Growth</h3>
+            <div class="relative pl-8 sm:pl-0">
+                <!-- Timeline Line -->
+                <div class="hidden sm:block absolute left-4 w-0.5 bg-wwmp-primary h-full transform -translate-x-1/2"></div>
+                
+                <!-- Timeline Item 1 -->
+                <div class="flex items-center w-full mb-8">
+                    <div class="hidden sm:flex flex-col items-center">
+                        <div class="w-4 h-4 bg-wwmp-accent rounded-full z-10"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg ml-6 sm:ml-12 w-full">
+                        <p class="text-wwmp-accent font-bold mb-1">2000</p>
+                        <h4 class="text-xl font-semibold text-wwmp-secondary">Founded as a Grassroots Collective</h4>
+                        <p class="text-gray-600 text-sm mt-1">Began as a small volunteer group focused on providing audio equipment for local union meetings.</p>
+                    </div>
+                </div>
+                <!-- Timeline Item 2 -->
+                <div class="flex items-center w-full mb-8">
+                    <div class="hidden sm:flex flex-col items-center">
+                        <div class="w-4 h-4 bg-wwmp-accent rounded-full z-10"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg ml-6 sm:ml-12 w-full">
+                        <p class="text-wwmp-accent font-bold mb-1">2010</p>
+                        <h4 class="text-xl font-semibold text-wwmp-secondary">First Formal Training Program</h4>
+                        <p class="text-gray-600 text-sm mt-1">Secured initial funding to launch a structured, 6-month digital media training curriculum.</p>
+                    </div>
+                </div>
+                <!-- Timeline Item 3 -->
+                <div class="flex items-center w-full mb-8">
+                    <div class="hidden sm:flex flex-col items-center">
+                        <div class="w-4 h-4 bg-wwmp-accent rounded-full z-10"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg ml-6 sm:ml-12 w-full">
+                        <p class="text-wwmp-accent font-bold mb-1">2023</p>
+                        <h4 class="text-xl font-semibold text-wwmp-secondary">International Partnership Expansion</h4>
+                        <p class="text-gray-600 text-sm mt-1">Began collaboration with organizations across two continents, expanding global reach and influence.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <h3 class="text-3xl font-bold text-wwmp-secondary mb-8 mt-12 border-b border-gray-300 pb-2">Meet Our Leadership Team</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="p-4 bg-white rounded-lg shadow-md">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-3 object-cover" src="https://placehold.co/100x100/374151/ffffff?text=Aisha" alt="Aisha Rahman" onerror="this.onerror=null;this.src='https://placehold.co/100x100/374151/ffffff?text=Aisha';" />
+                    <p class="font-bold text-wwmp-secondary">Aisha Rahman</p>
+                    <p class="text-sm text-wwmp-accent">Executive Director</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-md">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-3 object-cover" src="https://placehold.co/100x100/374151/ffffff?text=David" alt="David Mabuza" onerror="this.onerror=null;this.src='https://placehold.co/100x100/374151/ffffff?text=David';" />
+                    <p class="font-bold text-wwmp-secondary">David Mabuza</p>
+                    <p class="text-sm text-wwmp-accent">Head of Training</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-md">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-3 object-cover" src="https://placehold.co/100x100/374151/ffffff?text=Lena" alt="Lena Solis" onerror="this.onerror=null;this.src='https://placehold.co/100x100/374151/ffffff?text=Lena';" />
+                    <p class="font-bold text-wwmp-secondary">Lena Solis</p>
+                    <p class="text-sm text-wwmp-accent">Lead Journalist</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-md">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-3 object-cover" src="https://placehold.co/100x100/374151/ffffff?text=Sam" alt="Sam Nyathi" onerror="this.onerror=null;this.src='https://placehold.co/100x100/374151/ffffff?text=Sam';" />
+                    <p class="font-bold text-wwmp-secondary">Sam Nyathi</p>
+                    <p class="text-sm text-wwmp-accent">Finance & Ops</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. OUR WORK / MEDIA SECTION (Combined, Initially Hidden) -->
+        <section id="page-work" class="page-content hidden">
+            <h2 class="text-4xl font-extrabold text-wwmp-primary mb-8 border-b-4 border-wwmp-accent pb-3">Our Work & Impact</h2>
+            <p class="text-xl text-gray-700 mb-8">We focus our efforts across three pillars: Capacity Building, Investigative Reporting, and Advocacy.</p>
+            
+            <!-- Tabs/Filters for work -->
+            <div class="flex flex-wrap gap-4 mb-8">
+                <button onclick="filterWork('all')" class="py-2 px-4 rounded-full bg-wwmp-primary text-white font-semibold hover:opacity-90 transition duration-300 shadow-md">All Projects</button>
+                <button onclick="filterWork('training')" class="py-2 px-4 rounded-full bg-white border border-wwmp-primary text-wwmp-primary font-semibold hover:bg-gray-100 transition duration-300">Capacity Building</button>
+                <button onclick="filterWork('reporting')" class="py-2 px-4 rounded-full bg-white border border-wwmp-primary text-wwmp-primary font-semibold hover:bg-gray-100 transition duration-300">Investigative Reporting</button>
+                <button onclick="filterWork('advocacy')" class="py-2 px-4 rounded-full bg-white border border-wwmp-primary text-wwmp-primary font-semibold hover:bg-gray-100 transition duration-300">Policy Advocacy</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1: Training -->
+                <div data-category="training" class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <img class="w-full h-56 object-cover" src="https://placehold.co/600x400/F97316/ffffff?text=Digital+Storytelling+Workshop" alt="Workshop in progress" onerror="this.onerror=null;this.src='https://placehold.co/600x400/F97316/ffffff?text=Digital+Storytelling+Workshop';" />
+                    <div class="p-6">
+                        <span class="text-sm text-wwmp-accent font-semibold">CAPACITY BUILDING</span>
+                        <h3 class="text-xl font-bold text-wwmp-secondary mt-2 mb-4">Digital Storytelling for Farmers</h3>
+                        <p class="text-gray-600 text-sm">A program teaching small-scale farmers how to use mobile phones to document supply chain issues.</p>
+                        <a href="#" class="mt-4 inline-block text-wwmp-primary hover:text-wwmp-accent font-semibold text-sm">View Case Study &rarr;</a>
+                    </div>
+                </div>
+                <!-- Project 2: Reporting -->
+                <div data-category="reporting" class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <img class="w-full h-56 object-cover" src="https://placehold.co/600x400/1E3A8A/ffffff?text=Mining+Community+Survey" alt="Mining community portrait" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1E3A8A/ffffff?text=Mining+Community+Survey';" />
+                    <div class="p-6">
+                        <span class="text-sm text-wwmp-accent font-semibold">INVESTIGATIVE REPORTING</span>
+                        <h3 class="text-xl font-bold text-wwmp-secondary mt-2 mb-4">The Cost of Extraction: Mining Study</h3>
+                        <p class="text-gray-600 text-sm">An 18-month investigation into the environmental and social costs of mineral extraction in the region.</p>
+                        <a href="#" class="mt-4 inline-block text-wwmp-primary hover:text-wwmp-accent font-semibold text-sm">Read Full Report &rarr;</a>
+                    </div>
+                </div>
+                <!-- Project 3: Advocacy -->
+                <div data-category="advocacy" class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <img class="w-full h-56 object-cover" src="https://placehold.co/600x400/374151/ffffff?text=Policy+Meeting" alt="People in a meeting room" onerror="this.onerror=null;this.src='https://placehold.co/600x400/374151/ffffff?text=Policy+Meeting';" />
+                    <div class="p-6">
+                        <span class="text-sm text-wwmp-accent font-semibold">POLICY ADVOCACY</span>
+                        <h3 class="text-xl font-bold text-wwmp-secondary mt-2 mb-4">Public Service Accountability Campaign</h3>
+                        <p class="text-gray-600 text-sm">Working with local government to improve citizen engagement and budget transparency.</p>
+                        <a href="#" class="mt-4 inline-block text-wwmp-primary hover:text-wwmp-accent font-semibold text-sm">Learn How We Advocate &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="text-4xl font-extrabold text-wwmp-primary mb-8 mt-12 border-b-4 border-wwmp-accent pb-3">Media & Resources</h2>
+            <div id="media-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                 <!-- Media Item 1: Podcast -->
+                 <div class="bg-white rounded-xl shadow-lg p-6">
+                    <span class="text-xs font-bold uppercase text-wwmp-accent">Audio Series</span>
+                    <h3 class="text-2xl font-bold text-wwmp-secondary mt-2 mb-3">The Invisible Economy Podcast</h3>
+                    <p class="text-gray-600 mb-4">Episode 12: The challenges of remote workers in a globalized market.</p>
+                    <a href="#" class="inline-block py-2 px-4 rounded-full bg-wwmp-accent text-white text-sm hover:bg-orange-700 transition duration-300">Listen Now</a>
+                </div>
+                 <!-- Media Item 2: PDF Guide -->
+                 <div class="bg-white rounded-xl shadow-lg p-6">
+                    <span class="text-xs font-bold uppercase text-wwmp-accent">Publication</span>
+                    <h3 class="text-2xl font-bold text-wwmp-secondary mt-2 mb-3">Toolkit: Digital Security for Activists (PDF)</h3>
+                    <p class="text-gray-600 mb-4">A comprehensive guide to protecting data and communications in high-risk environments.</p>
+                    <a href="#" class="inline-block py-2 px-4 rounded-full bg-wwmp-primary text-white text-sm hover:bg-blue-900 transition duration-300">Download</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4. GET INVOLVED SECTION (Initially Hidden) -->
+        <section id="page-involved" class="page-content hidden">
+            <h2 class="text-4xl font-extrabold text-wwmp-primary mb-8 border-b-4 border-wwmp-accent pb-3">Get Involved</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Donation Card -->
+                <div class="bg-white rounded-xl shadow-2xl p-8 text-center border-t-8 border-wwmp-accent">
+                    <svg class="w-12 h-12 text-wwmp-accent mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <h3 class="text-2xl font-bold text-wwmp-secondary mb-3">Make a Donation</h3>
+                    <p class="text-gray-600 mb-6">Your financial contribution directly funds training workshops and investigative reporting equipment.</p>
+                    <a href="#" class="block py-3 px-6 rounded-full bg-wwmp-accent text-white font-bold hover:bg-orange-700 transition duration-300">
+                        Give Today
+                    </a>
+                </div>
+
+                <!-- Volunteer Card -->
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center border-t-8 border-wwmp-primary">
+                    <svg class="w-12 h-12 text-wwmp-primary mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    <h3 class="text-2xl font-bold text-wwmp-secondary mb-3">Become a Volunteer</h3>
+                    <p class="text-gray-600 mb-6">Lend your skills in editing, transcription, or logistics to support our field teams.</p>
+                    <a href="#" class="block py-3 px-6 rounded-full border-2 border-wwmp-primary text-wwmp-primary font-bold hover:bg-wwmp-primary hover:text-white transition duration-300">
+                        Apply Now
+                    </a>
+                </div>
+
+                <!-- Partnership Card -->
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center border-t-8 border-gray-500">
+                    <svg class="w-12 h-12 text-gray-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.206 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.794 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.794 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.206 18 16.5 18s-3.332.477-4.5 1.253"></path></svg>
+                    <h3 class="text-2xl font-bold text-wwmp-secondary mb-3">Form a Partnership</h3>
+                    <p class="text-gray-600 mb-6">We seek collaborations with NGOs, academic institutions, and other media organizations.</p>
+                    <a href="#" class="block py-3 px-6 rounded-full border-2 border-gray-500 text-gray-500 font-bold hover:bg-gray-500 hover:text-white transition duration-300">
+                        Inquire
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-wwmp-primary rounded-xl p-8 md:p-12 mt-12 shadow-xl">
+                <h3 class="text-3xl font-bold text-white mb-6">Contact Us Directly</h3>
+                <form class="space-y-4">
+                    <input type="text" placeholder="Your Name" class="w-full p-3 rounded-lg border-gray-300 focus:ring-wwmp-accent focus:border-wwmp-accent">
+                    <input type="email" placeholder="Your Email" class="w-full p-3 rounded-lg border-gray-300 focus:ring-wwmp-accent focus:border-wwmp-accent">
+                    <textarea placeholder="Your Message or Inquiry" rows="4" class="w-full p-3 rounded-lg border-gray-300 focus:ring-wwmp-accent focus:border-wwmp-accent"></textarea>
+                    <button type="submit" class="w-full py-3 px-6 rounded-full bg-wwmp-accent text-white font-bold text-lg hover:bg-orange-700 transition duration-300">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-wwmp-secondary text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <!-- Col 1: Logo & Mission -->
+            <div>
+                <span class="text-xl font-extrabold tracking-tight text-wwmp-accent">WWMP</span>
+                <p class="text-sm mt-3 text-gray-400">Empowering communities through media capacity building since 2000.</p>
+            </div>
+            <!-- Col 2: Quick Links -->
+            <div>
+                <h4 class="text-lg font-semibold mb-3 text-wwmp-accent">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" onclick="showPage('about')" class="hover:text-wwmp-accent transition duration-200">Our History</a></li>
+                    <li><a href="#" onclick="showPage('work')" class="hover:text-wwmp-accent transition duration-200">Our Programs</a></li>
+                    <li><a href="#" onclick="showPage('involved')" class="hover:text-wwmp-accent transition duration-200">Donate</a></li>
+                    <li><a href="#" class="hover:text-wwmp-accent transition duration-200">Annual Reports</a></li>
+                </ul>
+            </div>
+            <!-- Col 3: Media Types -->
+            <div>
+                <h4 class="text-lg font-semibold mb-3 text-wwmp-accent">Resources</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" onclick="showPage('media')" class="hover:text-wwmp-accent transition duration-200">News & Blog</a></li>
+                    <li><a href="#" onclick="showPage('media')" class="hover:text-wwmp-accent transition duration-200">Publications</a></li>
+                    <li><a href="#" onclick="showPage('media')" class="hover:text-wwmp-accent transition duration-200">Video Library</a></li>
+                    <li><a href="#" onclick="showPage('involved')" class="hover:text-wwmp-accent transition duration-200">Contact Us</a></li>
+                </ul>
+            </div>
+            <!-- Col 4: Connect -->
+            <div>
+                <h4 class="text-lg font-semibold mb-3 text-wwmp-accent">Connect</h4>
+                <div class="flex space-x-4 text-2xl">
+                    <a href="#" class="hover:text-wwmp-accent transition duration-200" aria-label="Facebook">
+                        <!-- Simple Facebook Icon SVG -->
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.5 0-2 2-2h1.5V5.9A19.14 19.14 0 0015.5 5c-3.1 0-4.5 1.4-4.5 4.5v4H8v4h3v7h4v-7h3.5l1-4H15v-2z" /></svg>
+                    </a>
+                    <a href="#" class="hover:text-wwmp-accent transition duration-200" aria-label="Twitter">
+                        <!-- Simple Twitter Icon SVG -->
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 4.01c-1-.47-1.95-.7-3.08-.85a5.52 5.52 0 00-3.32.96c-.32.18-.58.4-.8.63.15.02.26.04.38.04a9.66 9.66 0 005.15-1.93 1.98 1.98 0 01-1.07 1.4 4.96 4.96 0 001.4-.4.18.18 0 010 .36 6.96 6.96 0 01-5.18 1.48c-1.95 0-3.7-.62-5.18-1.72a4.8 4.8 0 00-1.78 1.34 2.5 2.5 0 00-1.12 1.95c0 .32.06.6.15.86a4.57 4.57 0 00-.77-.1c.32 1.3 1.25 2.25 2.5 2.76a4.52 4.52 0 01-2.12.08c.3 1.25 1.5 2.2 2.8 2.25a9.85 9.85 0 01-6.13 2.1c-.4 0-.8-.02-1.2-.08a12.8 12.8 0 006.87 2.02c8.2 0 12.7-6.8 12.7-12.7v-.6c.9-.65 1.6-1.4 2.2-2.3z" /></svg>
+                    </a>
+                    <a href="#" class="hover:text-wwmp-accent transition duration-200" aria-label="Instagram">
+                        <!-- Simple Instagram Icon SVG -->
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.32 17.5c-3.1 0-5.62-2.52-5.62-5.62s2.52-5.62 5.62-5.62 5.62 2.52 5.62 5.62-2.52 5.62-5.62 5.62zm-1.88-9.4a1 1 0 11-2 0 1 1 0 012 0zm-2.74 3.12a2.88 2.88 0 100-5.76 2.88 2.88 0 000 5.76z" /></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-gray-700 text-center text-sm text-gray-400 px-4 sm:px-6 lg:px-8">
+            &copy; <span id="current-year"></span> Workers' World Media Project. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // --- Core Application Logic ---
+        
+        // State variable to manage the current page view
+        let currentPage = 'home';
+        
+        // --- Navigation Logic ---
+        const pageSections = document.querySelectorAll('.page-content');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+        /**
+         * Switches the active content section.
+         * @param {string} pageId - The ID of the page to show (e.g., 'home', 'about').
+         */
+        function showPage(pageId) {
+            currentPage = pageId;
+
+            // Hide all pages
+            pageSections.forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Show the requested page
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                window.scrollTo(0, 0); // Scroll to top on page change
+            }
+
+            // Update active navigation link styling
+            navLinks.forEach(link => {
+                link.classList.remove('text-wwmp-accent', 'border-b-2', 'border-wwmp-accent');
+                if (link.id === `nav-${pageId}`) {
+                    link.classList.add('text-wwmp-accent', 'border-b-2', 'border-wwmp-accent');
+                }
+            });
+
+            // If navigating from mobile menu, close it
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+
+            // Trigger counter animation if on the home page
+            if (pageId === 'home') {
+                startImpactCounters();
+            }
+        }
+
+        // --- Impact Counter Animation ---
+
+        /**
+         * Animates a numerical counter from 0 to a target value.
+         * @param {HTMLElement} element - The DOM element to update.
+         * @param {number} target - The final number value.
+         * @param {number} duration - The duration of the animation in milliseconds.
+         */
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const stepTime = Math.abs(Math.floor(duration / target));
+
+            const timer = setInterval(() => {
+                start += 1;
+                element.textContent = `${start}+`;
+                if (start === target) {
+                    clearInterval(timer);
+                    element.textContent = `${target}+`; // Ensure the final value is exactly the target
+                }
+            }, stepTime);
+        }
+
+        /** Starts all counter animations */
+        function startImpactCounters() {
+            // Check if counters have already run (simple way to prevent re-running on every home click)
+            const counterYears = document.getElementById('counter-years');
+            if (counterYears && counterYears.textContent === '0+') {
+                animateCounter(counterYears, 25);     // Years Serving
+                animateCounter(document.getElementById('counter-trained'), 5000); // People Trained
+                animateCounter(document.getElementById('counter-stories'), 1200); // Stories Published
+                animateCounter(document.getElementById('counter-reports'), 100);  // Reports Released
+            }
+        }
+
+        // --- Our Work/Media Filtering Logic (Simplified) ---
+        function filterWork(category) {
+            const projects = document.querySelectorAll('.project-card');
+            projects.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Update active filter button styling (optional but good UX)
+            const buttons = document.querySelectorAll('.flex-wrap button');
+            buttons.forEach(btn => {
+                 btn.classList.remove('bg-wwmp-primary', 'text-white', 'border-wwmp-primary');
+                 btn.classList.add('bg-white', 'border', 'border-wwmp-primary', 'text-wwmp-primary');
+            });
+            event.target.classList.remove('bg-white', 'border', 'border-wwmp-primary', 'text-wwmp-primary');
+            event.target.classList.add('bg-wwmp-primary', 'text-white');
+        }
+
+
+        // --- Initialization on Load ---
+        window.onload = function() {
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Set initial page view
+            showPage('home');
+
+            // Mobile menu toggle listener
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        };
+    </script>
+
+</body>
+</html>
